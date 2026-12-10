@@ -2,162 +2,198 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WORK WITH FRIENDS</title>
-<meta name="theme-color" content="#080d20">
-
-<!-- ربط CSS -->
-<link rel="stylesheet" href="./style.css?v=2">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUP ZAIO FREE FIRE</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<header class="navbar">
-  <a class="logo" href="#home">WORK <span>WITH</span> FRIENDS</a>
-  <nav>
-    <a href="#home">الرئيسية</a>
-    <a href="#shop">المتجر</a>
-    <a href="#payment">الدفع</a>
-    <a href="#team">الفريق</a>
-  </nav>
-  <a class="wa-top" target="_blank"
-  href="https://whatsapp.com/channel/0029Vb9Nu757DAX6jzwBv11v">
-  WhatsApp
-  </a>
+<header>
+  <div class="brand">
+    <div class="logo">CZFF</div>
+    <div>
+      <h3>CUP ZAIO FREE FIRE</h3>
+      <small>ZAIO • MOROCCO 🇲🇦</small>
+    </div>
+  </div>
+  <a href="#register">التسجيل</a>
 </header>
 
-<section class="hero" id="home">
-  <div>
-    <span class="tag">FREE FIRE DIAMONDS STORE</span>
-    <h1>WORK WITH<br><span>FRIENDS</span></h1>
-    <p>متجر الجواهر و Booyah Pass 💎</p>
-    <a class="buy-main" href="#shop">ابدأ التسوق الآن</a>
-  </div>
-  <div class="hero-image">💎</div>
-</section>
-
-<section class="features">
-  <div>💎 جواهر فري فاير</div>
-  <div>🎟️ Booyah Pass</div>
-  <div>📲 طلب عبر WhatsApp</div>
-</section>
-
-<section class="section" id="shop">
-  <div class="heading">
-    <span>OUR STORE</span>
-    <h2>💎 متجر الجواهر</h2>
-    <p>اختار الباقة واضغط على BUY NOW</p>
-  </div>
-  <div class="products" id="products"></div>
-</section>
-
-<section class="order-section" id="order">
-  <div class="heading">
-    <span>YOUR ORDER</span>
-    <h2>🛒 إتمام الطلب</h2>
+<section class="hero">
+  <div class="emblem">
+    <div class="crown">♛</div>
+    <h1>CZFF</h1>
+    <h2>ZAIO CUP</h2>
+    <div class="line"></div>
+    <p>FREE FIRE CHAMPIONSHIP</p>
   </div>
 
-  <form id="orderForm">
-    <label>الاسم</label>
-    <input id="playerName" placeholder="الاسم ديالك" required>
+  <p class="edition">🇲🇦 ZAIO ESPORTS EDITION</p>
+  <h1 class="hero-title">CUP ZAIO<br><span>FREE FIRE</span></h1>
+  <div class="status">● التسجيل مفتوح</div>
+  <h2 class="price-hero">15 DH <small>لكل لاعب فقط</small></h2>
+  <a class="main-btn" href="#register">سجل دابا 🔥</a>
+</section>
 
-    <label>Free Fire ID</label>
-    <input id="playerID" placeholder="ID ديال اللاعب" required>
+<main>
 
-    <label>الباقة</label>
-    <input id="packName" placeholder="اختار الباقة" readonly required>
+<section class="section">
+  <h2>🏆 معلومات البطولة</h2>
+  <div class="stats">
+    <div><b>10</b><span>سكوادات</span></div>
+    <div><b>40</b><span>لاعب</span></div>
+    <div><b>15 DH</b><span>لكل لاعب</span></div>
+    <div><b>600 DH</b><span>مجموع التسجيلات</span></div>
+  </div>
+</section>
 
-    <label>الثمن</label>
-    <input id="packPrice" placeholder="الثمن" readonly required>
+<section class="section">
+  <h2>⚔️ السكوادات</h2>
+  <div id="squads" class="squads"></div>
+  <p class="hint">كل سكواد فيه 4 لاعبين فقط.</p>
+</section>
 
-    <label>طريقة الدفع</label>
-    <select id="paymentMethod" required>
-      <option value="">اختار طريقة الدفع</option>
-      <option value="Cash">Cash - نقداً إذا كنت تعرف البائع</option>
-      <option value="Orange Money">Orange Money</option>
-    </select>
+<section class="section" id="register">
+  <h2>📝 التسجيل في البطولة</h2>
 
-    <div class="note">
-      💵 Cash: الدفع نقداً إذا كنت تعرف البائع.<br>
-      🟠 Orange Money: تواصل معنا لمعلومات الأداء.
+  <div class="form-box">
+    <div class="status">● التسجيل مفتوح الآن</div>
+    <h2 class="gold center">15 DH / PLAYER</h2>
+
+    <form id="registerForm">
+      <label>اسم قائد السكواد</label>
+      <input id="leader" required placeholder="الاسم الكامل">
+
+      <label>اسم القائد في اللعبة</label>
+      <input id="gameName" required placeholder="Free Fire Name">
+
+      <label>Player ID</label>
+      <input id="playerId" required placeholder="ID">
+
+      <label>رقم الهاتف</label>
+      <input id="phone" type="tel" required placeholder="06XXXXXXXX">
+
+      <label>اختيار السكواد</label>
+      <select id="squad" required>
+        <option value="">اختار السكواد</option>
+      </select>
+
+      <label>اللاعب الثاني</label>
+      <input id="member2" required placeholder="اسم اللاعب الثاني">
+
+      <label>اللاعب الثالث</label>
+      <input id="member3" required placeholder="اسم اللاعب الثالث">
+
+      <label>اللاعب الرابع</label>
+      <input id="member4" required placeholder="اسم اللاعب الرابع">
+
+      <label>طريقة الدفع</label>
+      <div class="payments">
+        <label class="pay">
+          <input type="radio" name="payment" value="Orange Money" required>
+          🟠 Orange Money
+        </label>
+        <label class="pay">
+          <input type="radio" name="payment" value="Cash">
+          💵 Cash
+        </label>
+      </div>
+
+      <div class="bill">
+        <p>ثمن اللاعب: <b>15 DH</b></p>
+        <p>عدد اللاعبين: <b>4</b></p>
+        <h3>المجموع: 60 DH</h3>
+      </div>
+
+      <textarea id="note" placeholder="ملاحظة اختيارية"></textarea>
+
+      <button class="main-btn full" type="submit">
+        إرسال التسجيل عبر واتساب
+      </button>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <h2>📅 برنامج المباريات</h2>
+  <div class="matches">
+    <div class="match">
+      <b>12 FEBRUARY 2027</b>
+      <h3>⚔️ مرحلة المجموعات</h3>
+      <p>المجموعة A: السكوادات 01 إلى 05</p>
+      <p>المجموعة B: السكوادات 06 إلى 10</p>
+      <strong>21:30 بتوقيت المغرب</strong>
     </div>
 
-    <button class="submit-btn" type="submit">
-      إرسال الطلب إلى WhatsApp 🚀
-    </button>
-  </form>
-</section>
-
-<section class="section payment-section" id="payment">
-  <div class="heading">
-    <span>PAYMENT</span>
-    <h2>💳 طرق الدفع</h2>
-  </div>
-  <div class="payment-grid">
-    <div class="payment-card">
-      <h2>💵</h2>
-      <h3>Cash</h3>
-      <p>الدفع نقداً إذا كنت تعرف البائع</p>
+    <div class="match">
+      <b>17 FEBRUARY 2027</b>
+      <h3>🔥 نصف النهائي</h3>
+      <p>السكوادات المتأهلة</p>
+      <strong>21:30 بتوقيت المغرب</strong>
     </div>
-    <div class="payment-card">
-      <h2>🟠</h2>
-      <h3>Orange Money</h3>
-      <p>تواصل معنا لمعلومات الأداء</p>
+
+    <div class="match">
+      <b>22 FEBRUARY 2027</b>
+      <h3>🏆 النهائي الكبير</h3>
+      <p>المتأهلون للنهائي</p>
+      <strong>21:30 بتوقيت المغرب</strong>
     </div>
   </div>
+  <p class="end">نهاية البطولة: 22 فبراير 2027 - 23:30</p>
 </section>
 
-<section class="community">
-  <h2>📢 انضم إلى مجتمعنا</h2>
-  <p>تابع جديد متجر WORK WITH FRIENDS</p>
-  <a target="_blank"
-  href="https://whatsapp.com/channel/0029Vb9Nu757DAX6jzwBv11v">
-  انضم إلى قناة WhatsApp
-  </a>
-</section>
-
-<section class="section team-section" id="team">
-  <div class="heading">
-    <span>OUR TEAM</span>
-    <h2>🏆 فريق العمل</h2>
-  </div>
-
-  <div class="team-grid">
-    <div class="member main">
-      <div>👑</div>
-      <span>MAIN DEVELOPER</span>
-      <h3>أسامة العباسي</h3>
-      <p>مطور رئيسي</p>
-    </div>
-
-    <div class="member main">
-      <div>👑</div>
-      <span>MAIN DEVELOPER</span>
-      <h3>محمد أمين الداودي</h3>
-      <p>مطور رئيسي</p>
-    </div>
-
-    <div class="member">
-      <div>⚡</div>
-      <span>TEAM MEMBER</span>
-      <h3>مروان فاريسي</h3>
-      <p>عضو الفريق</p>
-    </div>
+<section class="section">
+  <h2>🥇 ترتيب السكوادات</h2>
+  <p class="hint">النتائج ستظهر بعد المباريات.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>الرتبة</th>
+          <th>السكواد</th>
+          <th>النقاط</th>
+        </tr>
+      </thead>
+      <tbody id="ranking"></tbody>
+    </table>
   </div>
 </section>
+
+<section class="section">
+  <h2>📜 قوانين البطولة</h2>
+  <div class="rules">
+    <p>01 - كل سكواد يتكون من 4 لاعبين.</p>
+    <p>02 - التسجيل 15 DH لكل لاعب.</p>
+    <p>03 - ممنوع الغش واستعمال البرامج الممنوعة.</p>
+    <p>04 - احترام جميع المشاركين.</p>
+    <p>05 - التسجيل لا يتأكد حتى يوافق المنظم.</p>
+    <p>06 - الحضور في وقت المباراة ضروري.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>👑 فريق العمل</h2>
+  <div class="team">
+    <div class="team-logo">CZFF</div>
+    <h2>CUP ZAIO FREE FIRE</h2>
+    <p>★ OUSSAMA ABBASSI</p>
+    <p>★ MOHAMED AMINE DAOUDI</p>
+    <p>★ RYAN DAOUDI</p>
+    <small>THREE MINDS • ONE CHAMPION</small>
+  </div>
+</section>
+
+</main>
 
 <footer>
-  <h2>WORK WITH FRIENDS 💎</h2>
-  <p>FREE FIRE DIAMONDS & BOOYAH PASS</p>
-  <a href="https://whatsapp.com/channel/0029Vb9Nu757DAX6jzwBv11v">
-  WhatsApp Channel
-  </a>
-  <p>© 2026 WORK WITH FRIENDS</p>
+  <h2>CUP ZAIO FREE FIRE</h2>
+  <p>ZAIO • MOROCCO 🇲🇦</p>
+  <a href="https://wa.me/212779583670">تواصل معنا عبر واتساب</a>
+  <small>© 2027 CUP ZAIO FREE FIRE</small>
 </footer>
 
-<!-- ربط JavaScript -->
-<script src="./script.js?v=2"></script>
-
+<script src="script.js"></script>
 </body>
 </html>
