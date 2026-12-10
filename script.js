@@ -1,130 +1,205 @@
 
 const WHATSAPP_NUMBER = "212779583670";
 
-const squads = Array.from(
-  { length: 10 },
-  (_, i) => `SQUAD ${String(i + 1).padStart(2, "0")}`
-);
+// أكواد الفرق الخاصة بك
+const squads = [
+  {
+    number: 1,
+    code: "ZAIO-2714",
+    link: "https://chat.whatsapp.com/InvE7weLLzo1OboUqHaYXJ"
+  },
+  {
+    number: 2,
+    code: "ZAIO-3826",
+    link: "https://chat.whatsapp.com/KtAtGiRNqRP2SywYOTZiNM"
+  },
+  {
+    number: 3,
+    code: "ZAIO-4937",
+    link: "https://chat.whatsapp.com/LcHd9sSfdZCFsdvf22wzW4"
+  },
+  {
+    number: 4,
+    code: "ZAIO-5841",
+    link: "https://chat.whatsapp.com/CJfwVzMaRvHC614iQdKcHS"
+  },
+  {
+    number: 5,
+    code: "ZAIO-6259",
+    link: "https://chat.whatsapp.com/LqOKc23e3QMCZsqqQYZcJZ"
+  },
+  {
+    number: 6,
+    code: "ZAIO-7362",
+    link: "https://chat.whatsapp.com/F9d5186sB5uEkbXYvmtYNO"
+  },
+  {
+    number: 7,
+    code: "ZAIO-8473",
+    link: "https://chat.whatsapp.com/FnS5Kp8hBxyKFlyyzc6l7v"
+  },
+  {
+    number: 8,
+    code: "ZAIO-9584",
+    link: "https://chat.whatsapp.com/LjbEsB4KEoQLprlbsGumfc"
+  },
+  {
+    number: 9,
+    code: "ZAIO-1648",
+    link: "https://chat.whatsapp.com/Chv2VWZRbWc2s3Yon6pcwU"
+  },
+  {
+    number: 10,
+    code: "ZAIO-2759",
+    link: "https://chat.whatsapp.com/HnqWthDYe1uKhNMudqWoF6"
+  }
+];
 
-const squadContainer = document.getElementById("squads");
-const squadSelect = document.getElementById("squad");
-const ranking = document.getElementById("ranking");
+const container = document.getElementById("squadsContainer");
+const squadSelect = document.getElementById("squadNumber");
 
-// إنشاء 10 سكوادات
-squads.forEach((name, index) => {
-  const card = document.createElement("div");
-  card.className = "squad-card";
+// إنشاء بطاقات الفرق
+squads.forEach(squad => {
+  const card = document.createElement("article");
+  card.className = "squad-card locked";
+  card.id = `squad-card-${squad.number}`;
 
-  const number = document.createElement("div");
-  number.className = "squad-number";
-  number.textContent = String(index + 1).padStart(2, "0");
+  card.innerHTML = `
+    <div class="squad-number">S${String(squad.number).padStart(2, "0")}</div>
+    <h3>SQUAD ${String(squad.number).padStart(2, "0")}</h3>
+    <p>🏆 CUP ZAIO FREE FIRE</p>
+    <p>👥 4 PLAYERS</p>
 
-  const details = document.createElement("div");
-  const title = document.createElement("h3");
-  title.textContent = name;
+    <div class="locked-label">🔒 الفريق مغلوق - خاصك الكود</div>
 
-  const description = document.createElement("p");
-  description.textContent = "4 PLAYERS • CUP ZAIO";
+    <input
+      class="code-input"
+      id="code-${squad.number}"
+      type="password"
+      placeholder="دخل كود الفريق"
+      autocomplete="off"
+      aria-label="كود الفريق ${squad.number}"
+    >
 
-  details.append(title, description);
-  card.append(number, details);
-  squadContainer.appendChild(card);
+    <button
+      class="unlock-btn"
+      type="button"
+      onclick="unlockSquad(${squad.number})">
+      🔓 فتح الفريق
+    </button>
+
+    <span id="error-${squad.number}" class="error-label"></span>
+
+    <div id="actions-${squad.number}" class="unlocked-actions" hidden>
+      <span class="success-label">✅ تم فتح الفريق بنجاح</span>
+
+      <a
+        class="squad-chat-btn"
+        href="${squad.link}"
+        target="_blank"
+        rel="noopener noreferrer">
+        🟢 دخول مجموعة WhatsApp
+      </a>
+
+      <button
+        class="private-register-btn"
+        type="button"
+        onclick="registerSquad(${squad.number})">
+        📝 التسجيل عند المنظم فالخاص
+      </button>
+    </div>
+  `;
+
+  container.appendChild(card);
 
   const option = document.createElement("option");
-  option.value = name;
-  option.textContent = name;
+  option.value = squad.number;
+  option.textContent = `SQUAD ${String(squad.number).padStart(2, "0")}`;
   squadSelect.appendChild(option);
 });
 
-// إنشاء جدول التصنيف
-squads.forEach((name, index) => {
-  const row = document.createElement("tr");
+// التحقق من كود الفريق
+function unlockSquad(number) {
+  const squad = squads.find(item => item.number === number);
+  const input = document.getElementById(`code-${number}`);
+  const error = document.getElementById(`error-${number}`);
+  const actions = document.getElementById(`actions-${number}`);
+  const card = document.getElementById(`squad-card-${number}`);
 
-  [index + 1, name, "لم تحدد"].forEach(value => {
-    const cell = document.createElement("td");
-    cell.textContent = value;
-    row.appendChild(cell);
+  if (!squad || !input) return;
+
+  if (input.value.trim().toUpperCase() === squad.code) {
+    actions.hidden = false;
+    input.disabled = true;
+    card.classList.remove("locked");
+    error.textContent = "";
+
+    const button = card.querySelector(".unlock-btn");
+    button.disabled = true;
+    button.textContent = "✅ الفريق مفتوح";
+  } else {
+    error.textContent = "❌ الكود غير صحيح، حاول مرة أخرى";
+    input.value = "";
+    input.focus();
+  }
+}
+
+// التسجيل من بطاقة الفريق
+function registerSquad(number) {
+  document.getElementById("squadNumber").value = String(number);
+
+  document.getElementById("register").scrollIntoView({
+    behavior: "smooth"
   });
+}
 
-  ranking.appendChild(row);
-});
-
-// إرسال التسجيل إلى واتساب
-document.getElementById("registerForm").addEventListener("submit", function(event) {
+// إرسال طلب التسجيل إلى WhatsApp
+document.getElementById("registrationForm").addEventListener("submit", function(event) {
   event.preventDefault();
+
+  const squadNumber = Number(document.getElementById("squadNumber").value);
+  const squad = squads.find(item => item.number === squadNumber);
+
+  if (!squad) {
+    alert("اختار الفريق الصحيح");
+    return;
+  }
 
   const get = id => document.getElementById(id).value.trim();
 
-  const leader = get("leader");
-  const gameName = get("gameName");
-  const playerId = get("playerId");
-  const phone = get("phone");
-  const squad = get("squad");
-
-  const member2 = get("member2");
-  const member3 = get("member3");
-  const member4 = get("member4");
-
-  const payment = document.querySelector(
-    'input[name="payment"]:checked'
-  );
-
-  const note = get("note");
-
-  if (!payment) {
-    alert("اختار طريقة الدفع!");
-    return;
-  }
-
-  const members = [leader, member2, member3, member4];
-
-  if (new Set(members.map(x => x.toLowerCase())).size !== 4) {
-    alert("أسماء اللاعبين الأربعة خاصها تكون مختلفة.");
-    return;
-  }
-
   const message = `
-🏆 CUP ZAIO FREE FIRE
-🇲🇦 ZAIO - MOROCCO
-━━━━━━━━━━━━━━━━
+🏆 CUP ZAIO FREE FIRE 2027
 
 📝 طلب تسجيل جديد
 
-👑 قائد السكواد: ${leader}
-🎮 Game Name: ${gameName}
-🆔 Player ID: ${playerId}
-📱 الهاتف: ${phone}
+👑 قائد الفريق: ${get("leader")}
+🎮 اسم الفريق: ${get("teamName")}
+🏅 SQUAD: ${squad.number}
 
-⚔️ السكواد: ${squad}
+PLAYER 01
+Name: ${get("player1")}
+ID: ${get("id1")}
 
-👥 أعضاء السكواد:
-1- ${leader}
-2- ${member2}
-3- ${member3}
-4- ${member4}
+PLAYER 02
+Name: ${get("player2")}
+ID: ${get("id2")}
 
-━━━━━━━━━━━━━━━━
-💰 ثمن اللاعب: 15 DH
-👥 عدد اللاعبين: 4
-💵 المجموع: 60 DH
+PLAYER 03
+Name: ${get("player3")}
+ID: ${get("id3")}
 
-💳 طريقة الدفع: ${payment.value}
-📌 ملاحظة: ${note || "لا توجد"}
+PLAYER 04
+Name: ${get("player4")}
+ID: ${get("id4")}
 
-━━━━━━━━━━━━━━━━
-👑 ORGANIZING TEAM
+📱 الهاتف: ${get("phone") || "غير محدد"}
+💰 الدفع: ${get("payment")}
 
-OUSSAMA ABBASSI
-MOHAMED AMINE DAOUDI
-RYAN DAOUDI
-
-CUP ZAIO FREE FIRE 🇲🇦
-المرجو تأكيد التسجيل.
+💵 المبلغ الإجمالي: 60 DH
 `;
 
   const url =
-    "https://wa.me/" + WHATSAPP_NUMBER +
-    "?text=" + encodeURIComponent(message);
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-  window.open(url, "_blank");
+  window.open(url, "_blank", "noopener,noreferrer");
 });
