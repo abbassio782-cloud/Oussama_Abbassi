@@ -4,194 +4,204 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CUP ZAIO FREE FIRE</title>
+  <meta name="theme-color" content="#090713">
+  <title>CUP ZAIO FREE FIRE 2027</title>
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <header>
-  <div class="brand">
-    <div class="logo">CZFF</div>
-    <div>
-      <h3>CUP ZAIO FREE FIRE</h3>
-      <small>ZAIO • MOROCCO 🇲🇦</small>
-    </div>
+  <div class="container navbar">
+    <a href="#home" class="logo">CZFF <span>2027</span></a>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#squads">الفرق</a>
+      <a href="#register">التسجيل</a>
+      <a href="#schedule">المواعيد</a>
+      <a href="#rules">القوانين</a>
+    </nav>
   </div>
-  <a href="#register">التسجيل</a>
 </header>
 
-<section class="hero">
-  <div class="emblem">
-    <div class="crown">♛</div>
-    <h1>CZFF</h1>
-    <h2>ZAIO CUP</h2>
-    <div class="line"></div>
-    <p>FREE FIRE CHAMPIONSHIP</p>
-  </div>
-
-  <p class="edition">🇲🇦 ZAIO ESPORTS EDITION</p>
-  <h1 class="hero-title">CUP ZAIO<br><span>FREE FIRE</span></h1>
-  <div class="status">● التسجيل مفتوح</div>
-  <h2 class="price-hero">15 DH <small>لكل لاعب فقط</small></h2>
-  <a class="main-btn" href="#register">سجل دابا 🔥</a>
-</section>
-
-<main>
-
-<section class="section">
-  <h2>🏆 معلومات البطولة</h2>
-  <div class="stats">
-    <div><b>10</b><span>سكوادات</span></div>
-    <div><b>40</b><span>لاعب</span></div>
-    <div><b>15 DH</b><span>لكل لاعب</span></div>
-    <div><b>600 DH</b><span>مجموع التسجيلات</span></div>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="live-badge">● التسجيل مفتوح</div>
+    <div class="hero-icon">🏆</div>
+    <h1>CUP ZAIO<br><span>FREE FIRE</span></h1>
+    <p>مرحبا بكم في بطولة زايو لفري فاير 2027</p>
+    <div class="hero-stats">
+      <span>10 SQUADS</span>
+      <span>40 PLAYERS</span>
+      <span>15 DH / PLAYER</span>
+    </div>
+    <a href="#squads" class="main-btn">اكتشف الفرق</a>
   </div>
 </section>
 
-<section class="section">
-  <h2>⚔️ السكوادات</h2>
-  <div id="squads" class="squads"></div>
-  <p class="hint">كل سكواد فيه 4 لاعبين فقط.</p>
+<section id="squads">
+  <div class="container">
+    <div class="section-title">
+      <span>TOURNAMENT TEAMS</span>
+      <h2>🔐 الفرق المغلوقة</h2>
+      <p>دخل الكود الخاص بالفريق باش تفتح الروابط ديالو</p>
+    </div>
+    <div id="squadsContainer" class="squads-container"></div>
+  </div>
 </section>
 
-<section class="section" id="register">
-  <h2>📝 التسجيل في البطولة</h2>
+<section id="register">
+  <div class="container">
+    <div class="section-title">
+      <span>JOIN THE BATTLE</span>
+      <h2>📝 التسجيل في البطولة</h2>
+      <p>عمر معلومات اللاعبين وأرسل الطلب للمنظم</p>
+    </div>
 
-  <div class="form-box">
-    <div class="status">● التسجيل مفتوح الآن</div>
-    <h2 class="gold center">15 DH / PLAYER</h2>
-
-    <form id="registerForm">
-      <label>اسم قائد السكواد</label>
-      <input id="leader" required placeholder="الاسم الكامل">
-
-      <label>اسم القائد في اللعبة</label>
-      <input id="gameName" required placeholder="Free Fire Name">
-
-      <label>Player ID</label>
-      <input id="playerId" required placeholder="ID">
-
-      <label>رقم الهاتف</label>
-      <input id="phone" type="tel" required placeholder="06XXXXXXXX">
-
-      <label>اختيار السكواد</label>
-      <select id="squad" required>
-        <option value="">اختار السكواد</option>
-      </select>
-
-      <label>اللاعب الثاني</label>
-      <input id="member2" required placeholder="اسم اللاعب الثاني">
-
-      <label>اللاعب الثالث</label>
-      <input id="member3" required placeholder="اسم اللاعب الثالث">
-
-      <label>اللاعب الرابع</label>
-      <input id="member4" required placeholder="اسم اللاعب الرابع">
-
-      <label>طريقة الدفع</label>
-      <div class="payments">
-        <label class="pay">
-          <input type="radio" name="payment" value="Orange Money" required>
-          🟠 Orange Money
-        </label>
-        <label class="pay">
-          <input type="radio" name="payment" value="Cash">
-          💵 Cash
-        </label>
+    <form class="form-box" id="registrationForm">
+      <div class="form-group">
+        <label for="leader">اسم قائد الفريق</label>
+        <input id="leader" type="text" placeholder="الاسم الكامل" required>
       </div>
 
-      <div class="bill">
-        <p>ثمن اللاعب: <b>15 DH</b></p>
-        <p>عدد اللاعبين: <b>4</b></p>
-        <h3>المجموع: 60 DH</h3>
+      <div class="form-group">
+        <label for="teamName">اسم الفريق</label>
+        <input id="teamName" type="text" placeholder="اسم Squad" required>
       </div>
 
-      <textarea id="note" placeholder="ملاحظة اختيارية"></textarea>
+      <div class="form-group">
+        <label for="squadNumber">اختار رقم الفريق</label>
+        <select id="squadNumber" required>
+          <option value="">اختار Squad</option>
+        </select>
+      </div>
 
-      <button class="main-btn full" type="submit">
-        إرسال التسجيل عبر واتساب
+      <div class="player-box">
+        <h3>PLAYER 01</h3>
+        <input id="player1" type="text" placeholder="Game Name" required>
+        <input id="id1" type="text" placeholder="Free Fire ID" required>
+      </div>
+
+      <div class="player-box">
+        <h3>PLAYER 02</h3>
+        <input id="player2" type="text" placeholder="Game Name" required>
+        <input id="id2" type="text" placeholder="Free Fire ID" required>
+      </div>
+
+      <div class="player-box">
+        <h3>PLAYER 03</h3>
+        <input id="player3" type="text" placeholder="Game Name" required>
+        <input id="id3" type="text" placeholder="Free Fire ID" required>
+      </div>
+
+      <div class="player-box">
+        <h3>PLAYER 04</h3>
+        <input id="player4" type="text" placeholder="Game Name" required>
+        <input id="id4" type="text" placeholder="Free Fire ID" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">رقم الهاتف</label>
+        <input id="phone" type="tel" placeholder="رقم الهاتف">
+      </div>
+
+      <div class="form-group">
+        <label for="payment">طريقة الدفع</label>
+        <select id="payment" required>
+          <option value="">اختار طريقة الدفع</option>
+          <option value="Orange Money">Orange Money</option>
+          <option value="Cash - نقدا">Cash - نقدا</option>
+        </select>
+      </div>
+
+      <div class="price-info">
+        <span>ثمن اللاعب: 15 DH</span>
+        <strong>ثمن الفريق: 60 DH</strong>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        📩 إرسال طلب التسجيل عند المنظم
       </button>
     </form>
   </div>
 </section>
 
-<section class="section">
-  <h2>📅 برنامج المباريات</h2>
-  <div class="matches">
-    <div class="match">
-      <b>12 FEBRUARY 2027</b>
-      <h3>⚔️ مرحلة المجموعات</h3>
-      <p>المجموعة A: السكوادات 01 إلى 05</p>
-      <p>المجموعة B: السكوادات 06 إلى 10</p>
-      <strong>21:30 بتوقيت المغرب</strong>
+<section id="schedule">
+  <div class="container">
+    <div class="section-title">
+      <span>TOURNAMENT SCHEDULE</span>
+      <h2>📅 مواعيد البطولة</h2>
+      <p>مواعيد مقترحة في انتظار التأكيد</p>
     </div>
-
-    <div class="match">
-      <b>17 FEBRUARY 2027</b>
-      <h3>🔥 نصف النهائي</h3>
-      <p>السكوادات المتأهلة</p>
-      <strong>21:30 بتوقيت المغرب</strong>
+    <div class="schedule-grid">
+      <div class="schedule-card">
+        <h3>12 FEB 2027</h3>
+        <strong>21:30</strong>
+        <p>دور المجموعات</p>
+      </div>
+      <div class="schedule-card">
+        <h3>17 FEB 2027</h3>
+        <strong>21:30</strong>
+        <p>نصف النهائي</p>
+      </div>
+      <div class="schedule-card">
+        <h3>22 FEB 2027</h3>
+        <strong>21:30</strong>
+        <p>النهائي</p>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="match">
-      <b>22 FEBRUARY 2027</b>
-      <h3>🏆 النهائي الكبير</h3>
-      <p>المتأهلون للنهائي</p>
-      <strong>21:30 بتوقيت المغرب</strong>
+<section id="rules">
+  <div class="container">
+    <div class="section-title">
+      <span>OFFICIAL RULES</span>
+      <h2>📜 قوانين البطولة</h2>
+    </div>
+    <div class="rules-box">
+      <p>01 - كل Squad تتكون من أربعة لاعبين.</p>
+      <p>02 - ثمن المشاركة هو 15 DH لكل لاعب.</p>
+      <p>03 - المبلغ الكامل للفريق هو 60 DH.</p>
+      <p>04 - يجب إدخال Free Fire ID صحيح.</p>
+      <p>05 - يمنع الغش واستعمال البرامج الممنوعة.</p>
+      <p>06 - احترام المنظمين وباقي المشاركين.</p>
+      <p>07 - التسجيل لا يعتبر مؤكدا حتى يوافق المنظم.</p>
     </div>
   </div>
-  <p class="end">نهاية البطولة: 22 فبراير 2027 - 23:30</p>
 </section>
 
-<section class="section">
-  <h2>🥇 ترتيب السكوادات</h2>
-  <p class="hint">النتائج ستظهر بعد المباريات.</p>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>الرتبة</th>
-          <th>السكواد</th>
-          <th>النقاط</th>
-        </tr>
-      </thead>
-      <tbody id="ranking"></tbody>
-    </table>
+<section id="organizers">
+  <div class="container">
+    <div class="section-title">
+      <span>OUR TEAM</span>
+      <h2>👑 فريق التنظيم</h2>
+    </div>
+    <div class="organizers">
+      <div>OUSSAMA ABBASSI</div>
+      <div>MOHAMED AMINE DAOUDI</div>
+      <div>RYAN DAOUDI</div>
+    </div>
   </div>
 </section>
 
-<section class="section">
-  <h2>📜 قوانين البطولة</h2>
-  <div class="rules">
-    <p>01 - كل سكواد يتكون من 4 لاعبين.</p>
-    <p>02 - التسجيل 15 DH لكل لاعب.</p>
-    <p>03 - ممنوع الغش واستعمال البرامج الممنوعة.</p>
-    <p>04 - احترام جميع المشاركين.</p>
-    <p>05 - التسجيل لا يتأكد حتى يوافق المنظم.</p>
-    <p>06 - الحضور في وقت المباراة ضروري.</p>
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <h2>📱 تواصل معنا</h2>
+      <p>للاستفسار حول البطولة والتسجيل</p>
+      <a href="https://wa.me/212779583670" target="_blank" rel="noopener" class="whatsapp-btn">
+        WhatsApp 0779583670
+      </a>
+    </div>
   </div>
 </section>
-
-<section class="section">
-  <h2>👑 فريق العمل</h2>
-  <div class="team">
-    <div class="team-logo">CZFF</div>
-    <h2>CUP ZAIO FREE FIRE</h2>
-    <p>★ OUSSAMA ABBASSI</p>
-    <p>★ MOHAMED AMINE DAOUDI</p>
-    <p>★ RYAN DAOUDI</p>
-    <small>THREE MINDS • ONE CHAMPION</small>
-  </div>
-</section>
-
-</main>
 
 <footer>
-  <h2>CUP ZAIO FREE FIRE</h2>
-  <p>ZAIO • MOROCCO 🇲🇦</p>
-  <a href="https://wa.me/212779583670">تواصل معنا عبر واتساب</a>
-  <small>© 2027 CUP ZAIO FREE FIRE</small>
+  <h3>CUP ZAIO FREE FIRE</h3>
+  <p>© 2027 جميع الحقوق محفوظة</p>
+  <p>OUSSAMA • MOHAMED AMINE • RYAN</p>
 </footer>
 
 <script src="script.js"></script>
