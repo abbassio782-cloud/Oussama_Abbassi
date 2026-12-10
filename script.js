@@ -1,72 +1,129 @@
 
-const whatsappNumber = "212779583670";
+const WHATSAPP_NUMBER = "212779583670";
 
-const products = [
-  { name: "100 Diamonds", price: 16, icon: "💎" },
-  { name: "210 Diamonds", price: 30, icon: "💎" },
-  { name: "530 Diamonds", price: 72, icon: "💎" },
-  { name: "1080 Diamonds", price: 140, icon: "💎" },
-  { name: "2200 Diamonds", price: 280, icon: "💎" },
-  { name: "Booyah Pass", price: 48, icon: "🎟️" }
-];
+const squads = Array.from(
+  { length: 10 },
+  (_, i) => `SQUAD ${String(i + 1).padStart(2, "0")}`
+);
 
-const container = document.getElementById("products");
+const squadContainer = document.getElementById("squads");
+const squadSelect = document.getElementById("squad");
+const ranking = document.getElementById("ranking");
 
-const packName = document.getElementById("packName");
-const packPrice = document.getElementById("packPrice");
-
-// عرض الباقات وأزرار الشراء
-products.forEach((product, index) => {
+// إنشاء 10 سكوادات
+squads.forEach((name, index) => {
   const card = document.createElement("div");
-  card.className = "product";
+  card.className = "squad-card";
 
-  card.innerHTML = `
-    <div class="product-icon">${product.icon}</div>
-    <h3>${product.name}</h3>
-    <div class="product-price">${product.price} DH</div>
-    <button type="button">BUY NOW 🛒</button>
-  `;
+  const number = document.createElement("div");
+  number.className = "squad-number";
+  number.textContent = String(index + 1).padStart(2, "0");
 
-  card.querySelector("button").addEventListener("click", () => {
-    packName.value = product.name;
-    packPrice.value = product.price + " DH";
+  const details = document.createElement("div");
+  const title = document.createElement("h3");
+  title.textContent = name;
 
-    document.getElementById("order").scrollIntoView({
-      behavior: "smooth"
-    });
-  });
+  const description = document.createElement("p");
+  description.textContent = "4 PLAYERS • CUP ZAIO";
 
-  container.appendChild(card);
+  details.append(title, description);
+  card.append(number, details);
+  squadContainer.appendChild(card);
+
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = name;
+  squadSelect.appendChild(option);
 });
 
-// إرسال الطلب إلى WhatsApp الشخصي
-document.getElementById("orderForm").addEventListener("submit", function(event) {
+// إنشاء جدول التصنيف
+squads.forEach((name, index) => {
+  const row = document.createElement("tr");
+
+  [index + 1, name, "لم تحدد"].forEach(value => {
+    const cell = document.createElement("td");
+    cell.textContent = value;
+    row.appendChild(cell);
+  });
+
+  ranking.appendChild(row);
+});
+
+// إرسال التسجيل إلى واتساب
+document.getElementById("registerForm").addEventListener("submit", function(event) {
   event.preventDefault();
 
-  const name = document.getElementById("playerName").value.trim();
-  const id = document.getElementById("playerID").value.trim();
-  const pack = packName.value;
-  const price = packPrice.value;
-  const payment = document.getElementById("paymentMethod").value;
+  const get = id => document.getElementById(id).value.trim();
 
-  if (!name || !id || !pack || !price || !payment) {
-    alert("عافاك عمر جميع المعلومات!");
+  const leader = get("leader");
+  const gameName = get("gameName");
+  const playerId = get("playerId");
+  const phone = get("phone");
+  const squad = get("squad");
+
+  const member2 = get("member2");
+  const member3 = get("member3");
+  const member4 = get("member4");
+
+  const payment = document.querySelector(
+    'input[name="payment"]:checked'
+  );
+
+  const note = get("note");
+
+  if (!payment) {
+    alert("اختار طريقة الدفع!");
     return;
   }
 
-  const message =
-`🔥 NEW ORDER - WORK WITH FRIENDS
+  const members = [leader, member2, member3, member4];
 
-👤 Name: ${name}
-🆔 Free Fire ID: ${id}
-💎 Product: ${pack}
-💰 Price: ${price}
-💳 Payment: ${payment}
+  if (new Set(members.map(x => x.toLowerCase())).size !== 4) {
+    alert("أسماء اللاعبين الأربعة خاصها تكون مختلفة.");
+    return;
+  }
 
-شكرا على اختيار متجرنا ❤️`;
+  const message = `
+🏆 CUP ZAIO FREE FIRE
+🇲🇦 ZAIO - MOROCCO
+━━━━━━━━━━━━━━━━
+
+📝 طلب تسجيل جديد
+
+👑 قائد السكواد: ${leader}
+🎮 Game Name: ${gameName}
+🆔 Player ID: ${playerId}
+📱 الهاتف: ${phone}
+
+⚔️ السكواد: ${squad}
+
+👥 أعضاء السكواد:
+1- ${leader}
+2- ${member2}
+3- ${member3}
+4- ${member4}
+
+━━━━━━━━━━━━━━━━
+💰 ثمن اللاعب: 15 DH
+👥 عدد اللاعبين: 4
+💵 المجموع: 60 DH
+
+💳 طريقة الدفع: ${payment.value}
+📌 ملاحظة: ${note || "لا توجد"}
+
+━━━━━━━━━━━━━━━━
+👑 ORGANIZING TEAM
+
+OUSSAMA ABBASSI
+MOHAMED AMINE DAOUDI
+RYAN DAOUDI
+
+CUP ZAIO FREE FIRE 🇲🇦
+المرجو تأكيد التسجيل.
+`;
 
   const url =
-    "https://wa.me/" + whatsappNumber +
+    "https://wa.me/" + WHATSAPP_NUMBER +
     "?text=" + encodeURIComponent(message);
 
   window.open(url, "_blank");
