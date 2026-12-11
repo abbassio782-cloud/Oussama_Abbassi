@@ -1,195 +1,168 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100b20">
   <title>CUP ZAIO FREE FIRE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <header class="topbar">
-    <a class="brand" href="#home"><span>CZFF</span> CUP ZAIO</a>
-    <nav>
-      <a href="#home">الرئيسية</a>
-      <a href="#squads">السكوادات</a>
-      <a href="#register">التسجيل</a>
-      <a href="#schedule">المواعيد</a>
-      <a href="#rules">القوانين</a>
-    </nav>
-    <a class="nav-button" href="#register">سجل دابا</a>
+    <a class="brand" href="#">CZFF <span>2027</span></a>
+    <button class="admin-open" onclick="openAdmin()">ADMIN</button>
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <span class="eyebrow">THE ULTIMATE FREE FIRE BATTLE</span>
-        <div class="logo-mark">CZFF</div>
-        <h1>CUP ZAIO <span>FREE FIRE</span></h1>
-        <p>10 SQUADS · 40 PLAYERS · ONE CHAMPION</p>
-        <div class="open-label"><i></i> التسجيل مفتوح</div>
-        <div class="hero-actions">
-          <a class="primary-button" href="#register">سجل فريقك الآن</a>
-          <a class="secondary-button" href="#rules">شوف القوانين</a>
-        </div>
+    <section class="hero">
+      <div class="hero-tag">FREE FIRE TOURNAMENT</div>
+      <h1>CUP ZAIO <span>FREE FIRE</span></h1>
+      <p>مرحبا بكم في بطولة زايو لفري فاير</p>
+      <a class="main-btn" href="#register">سجل فريقك الآن</a>
+      <div class="hero-info">
+        <div><strong>10</strong><small>سكوادات</small></div>
+        <div><strong>4</strong><small>لاعبين لكل سكواد</small></div>
+        <div><strong>15 DH</strong><small>ثمن اللاعب</small></div>
       </div>
-      <div class="hero-decoration">🏆</div>
     </section>
 
-    <section class="stats">
-      <div class="stat"><strong>10</strong><span>سكوادات</span></div>
-      <div class="stat"><strong>40</strong><span>لاعب</span></div>
-      <div class="stat"><strong>15 DH</strong><span>ثمن اللاعب</span></div>
-      <div class="stat"><strong>60 DH</strong><span>ثمن السكواد</span></div>
-    </section>
-
-    <section class="section" id="squads">
+    <section class="section">
       <div class="section-heading">
-        <span>COMPETITION TEAMS</span>
+        <span>01 / TEAMS</span>
         <h2>السكوادات المشاركة</h2>
-        <p>10 سكوادات، كل سكواد مخصص لأربعة لاعبين.</p>
+        <p>اختار السكواد وشوف معلومات مجموعة واتساب ديالو.</p>
       </div>
-      <div class="squad-grid" id="squadGrid"></div>
-      <p class="small-note">حالة الأماكن هنا للعرض فقط. تأكيد المقاعد يتم من طرف المنظمين.</p>
+      <div id="squadsList" class="squads-grid">
+        <div class="loading">جاري تحميل السكوادات...</div>
+      </div>
     </section>
 
     <section class="section register-section" id="register">
       <div class="section-heading">
-        <span>JOIN THE BATTLE</span>
-        <h2>تسجيل فريق جديد</h2>
-        <p>عمر المعلومات ديال قائد الفريق والأعضاء الأربعة.</p>
+        <span>02 / REGISTRATION</span>
+        <h2>تسجيل سكواد جديد</h2>
+        <p>عمر معلومات الفريق ديالك. التسجيل ما كيحتاج حتى كود.</p>
       </div>
 
-      <form id="registrationForm" class="register-card">
-        <div class="form-grid">
-          <label>اسم قائد الفريق
-            <input id="leader" type="text" placeholder="الاسم الكامل" required>
-          </label>
-          <label>اسم الفريق
-            <input id="teamName" type="text" placeholder="اسم السكواد" required>
-          </label>
-          <label>اسم اللاعب داخل اللعبة (القائد)
-            <input id="player1" type="text" placeholder="Game Name" required>
-          </label>
-          <label>Player ID ديال القائد
-            <input id="id1" type="text" placeholder="Player ID" required>
-          </label>
-          <label>اللاعب الثاني
-            <input id="player2" type="text" placeholder="Game Name" required>
-          </label>
-          <label>Player ID اللاعب الثاني
-            <input id="id2" type="text" placeholder="Player ID" required>
-          </label>
-          <label>اللاعب الثالث
-            <input id="player3" type="text" placeholder="Game Name" required>
-          </label>
-          <label>Player ID اللاعب الثالث
-            <input id="id3" type="text" placeholder="Player ID" required>
-          </label>
-          <label>اللاعب الرابع
-            <input id="player4" type="text" placeholder="Game Name" required>
-          </label>
-          <label>Player ID اللاعب الرابع
-            <input id="id4" type="text" placeholder="Player ID" required>
-          </label>
-          <label>اختار السكواد
-            <select id="squad" required>
-              <option value="">اختار رقم السكواد</option>
-            </select>
-          </label>
-          <label>طريقة الأداء
-            <select id="payment" required>
-              <option value="">اختار طريقة الأداء</option>
-              <option>Orange Money</option>
-              <option>Cash - نقداً</option>
-            </select>
-          </label>
+      <form id="registerForm" class="panel">
+        <label>اسم السكواد</label>
+        <input id="teamName" required maxlength="35" placeholder="مثال: ZAIO LEGENDS">
+
+        <label>اختار رقم السكواد</label>
+        <select id="squadChoice" required>
+          <option value="">جاري تحميل السكوادات...</option>
+        </select>
+
+        <div class="players-grid">
+          <div><label>اللاعب الأول - الاسم داخل اللعبة</label><input id="p1" required></div>
+          <div><label>اللاعب الثاني - الاسم داخل اللعبة</label><input id="p2" required></div>
+          <div><label>اللاعب الثالث - الاسم داخل اللعبة</label><input id="p3" required></div>
+          <div><label>اللاعب الرابع - الاسم داخل اللعبة</label><input id="p4" required></div>
         </div>
-        <div class="price-info">
-          <span>ثمن اللاعب: 15 درهم</span>
-          <strong>المجموع للفريق: 60 درهم</strong>
-        </div>
-        <button class="primary-button submit-button" type="submit">إرسال طلب التسجيل عبر واتساب</button>
-        <p class="form-hint">من بعد الضغط غادي يتحل واتساب برسالة التسجيل. خاصك تصيفطها باش توصل للمنظم.</p>
+
+        <label>رقم الهاتف للتواصل</label>
+        <input id="phone" type="tel" placeholder="اختياري">
+
+        <label>طريقة الأداء</label>
+        <select id="payment" required>
+          <option value="">اختار طريقة الأداء</option>
+          <option value="Orange Money">Orange Money</option>
+          <option value="Cash">Cash - نقداً</option>
+        </select>
+
+        <div class="price-note">15 درهم لكل لاعب — 60 درهم للسكواد كامل</div>
+        <button class="main-btn full-btn" type="submit">إرسال طلب التسجيل</button>
+        <p id="registerMessage" class="message"></p>
       </form>
     </section>
 
-    <section class="section" id="schedule">
+    <section class="section">
       <div class="section-heading">
-        <span>TOURNAMENT TIMELINE</span>
-        <h2>مواعيد البطولة</h2>
-        <p>مواعيد مقترحة، خاص المنظمين يأكدوها قبل اعتمادها.</p>
-      </div>
-      <div class="timeline">
-        <article class="timeline-item">
-          <div class="date-box"><strong>12</strong><span>فبراير 2027</span></div>
-          <div><h3>مرحلة المجموعات</h3><p>21:30 بتوقيت المغرب · المجموعة A و B</p></div>
-        </article>
-        <article class="timeline-item">
-          <div class="date-box"><strong>17</strong><span>فبراير 2027</span></div>
-          <div><h3>نصف النهائي</h3><p>21:30 بتوقيت المغرب</p></div>
-        </article>
-        <article class="timeline-item">
-          <div class="date-box"><strong>22</strong><span>فبراير 2027</span></div>
-          <div><h3>النهائي الكبير</h3><p>21:30 بتوقيت المغرب</p></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="ranking">
-      <div class="section-heading">
-        <span>LEADERBOARD</span>
-        <h2>جدول النقاط</h2>
-        <p>الترتيب كيتحدّث من طرف المنظمين.</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>الترتيب</th><th>السكواد</th><th>النقاط</th></tr></thead>
-          <tbody id="rankingBody"></tbody>
-        </table>
-      </div>
-      <p class="small-note">نظام النقاط المقترح: الأول 12، الثاني 9، الثالث 8، ثم 7 إلى 1 حسب الترتيب.</p>
-    </section>
-
-    <section class="section" id="rules">
-      <div class="section-heading">
-        <span>FAIR PLAY</span>
+        <span>03 / RULES</span>
         <h2>قوانين البطولة</h2>
-        <p>احترم القوانين باش تكون المنافسة عادلة للجميع.</p>
       </div>
-      <div class="rules-list">
-        <article class="rule"><b>01</b><div><h3>ممنوع الكلام الفاحش</h3><p>ممنوع السب والشتم والكلام غير اللائق بين اللاعبين.</p></div></article>
-        <article class="rule"><b>02</b><div><h3>الحضور فالوقت</h3><p>خاص كل فريق يكون حاضر فالوقت والمكان المحددين من طرف المنظمين.</p></div></article>
-        <article class="rule"><b>03</b><div><h3>ممنوع مغادرة الروم أو السكواد</h3><p>ممنوع الخروج من الروم أو مغادرة السكواد أثناء المباراة بلا إذن المنظم.</p></div></article>
-        <article class="rule"><b>04</b><div><h3>ممنوع الغش والهاكات</h3><p>أي لاعب ثبت عليه استعمال الهاكات أو برامج غير قانونية يتم إقصاؤه.</p></div></article>
-        <article class="rule"><b>05</b><div><h3>احترام المنظمين</h3><p>ممنوع التشويش والسبام، ويجب احترام قرارات الحكم والمنظمين.</p></div></article>
+      <div class="panel rules">
+        <p>01 — ممنوع الكلام الفاحش والسب والشتم.</p>
+        <p>02 — الحضور ديال كل فريق فالوقت والمكان المحددين.</p>
+        <p>03 — ممنوع الخروج من الروم أو السكواد أثناء المباراة بلا إذن.</p>
+        <p>04 — ممنوع الغش والهاكات وأي برامج غير قانونية، والمخالف يُقصى.</p>
+        <p>05 — احترام المنظمين وقرارات الحكم، وممنوع التشويش والسبام.</p>
       </div>
     </section>
 
-    <section class="contact-section">
-      <span>NEED HELP?</span>
-      <h2>تواصل مع المنظمين</h2>
-      <p>للاستفسار أو تأكيد التسجيل، تواصل معنا عبر واتساب.</p>
-      <a class="primary-button" href="https://wa.me/212779583670" target="_blank" rel="noopener">تواصل عبر واتساب</a>
-      <p class="phone">0779583670</p>
+    <section class="section contact-section">
+      <div class="section-heading">
+        <span>04 / CONTACT</span>
+        <h2>تواصل مع المنظمين</h2>
+        <p>للاستفسار حول البطولة أو التسجيل.</p>
+      </div>
+      <a class="whatsapp-btn" href="https://wa.me/212779583670" target="_blank">
+        تواصل عبر واتساب: 0779583670
+      </a>
     </section>
   </main>
 
   <footer>
-    <div class="footer-logo">CUP ZAIO FREE FIRE</div>
+    <h3>CUP ZAIO FREE FIRE</h3>
     <p>تنظيم وإشراف</p>
-    <div class="team-names">
-      <span>OUSSAMA ABBASSI</span>
-      <span>MOHAMED AMINE DAOUDI</span>
-      <span>RYAN DAOUDI</span>
-    </div>
-    <p class="copyright">© 2027 CUP ZAIO FREE FIRE · ALL RIGHTS RESERVED</p>
+    <strong>OUSSAMA ABBASSI · MOHAMED AMINE DAOUDI · RYAN DAOUDI</strong>
+    <small>© 2027 CZFF — جميع الحقوق محفوظة</small>
   </footer>
 
+  <!-- نافذة كود مجموعة واتساب -->
+  <div class="modal" id="squadModal">
+    <div class="modal-box">
+      <button class="close" onclick="closeSquadModal()">×</button>
+      <span class="modal-tag">SQUAD WHATSAPP</span>
+      <h2 id="modalSquadName">SQUAD</h2>
+      <p>دخل الكود الخاص بهاد السكواد باش تفتح رابط مجموعة واتساب.</p>
+      <input id="squadCodeInput" placeholder="دخل كود السكواد">
+      <button class="main-btn full-btn" onclick="unlockSquad()">فتح مجموعة واتساب</button>
+      <p id="codeMessage" class="message"></p>
+    </div>
+  </div>
+
+  <!-- تسجيل دخول الإدارة: كلمة المرور فقط -->
+  <div class="modal" id="adminLogin">
+    <div class="modal-box">
+      <button class="close" onclick="closeAdmin()">×</button>
+      <span class="modal-tag">ADMIN ACCESS</span>
+      <h2>دخول الإدارة</h2>
+      <p>دخل كلمة المرور ديال حساب الإدارة.</p>
+      <form id="adminLoginForm">
+        <input id="adminPassword" type="password" placeholder="كلمة المرور" required>
+        <button class="main-btn full-btn" type="submit">دخول</button>
+      </form>
+      <p id="adminMessage" class="message"></p>
+    </div>
+  </div>
+
+  <section class="admin-dashboard" id="adminDashboard">
+    <div class="admin-head">
+      <div>
+        <span class="modal-tag">CONTROL CENTER</span>
+        <h2>لوحة الإدارة</h2>
+      </div>
+      <button class="danger-btn" onclick="logoutAdmin()">تسجيل الخروج</button>
+    </div>
+
+    <div class="admin-actions">
+      <button class="main-btn" onclick="initializeSquads()">إنشاء السكوادات العشرة</button>
+      <button class="secondary-btn" onclick="loadAdminData()">تحديث البيانات</button>
+    </div>
+
+    <h3>طلبات التسجيل</h3>
+    <div id="adminRegistrations"></div>
+
+    <h3>إعدادات السكوادات وروابط واتساب</h3>
+    <p class="hint">تقدر تبدل كود كل سكواد ورابط مجموعة واتساب ديالو من هنا.</p>
+    <div id="adminSquads"></div>
+  </section>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
