@@ -1,108 +1,88 @@
 
 const WHATSAPP_NUMBER = "212779583670";
 
-const squads = [
-  { name: "SQUAD 1", code: "ZAIO-2714", link: "https://chat.whatsapp.com/InvE7weLLzo1OboUqHaYXJ" },
-  { name: "SQUAD 2", code: "ZAIO-3826", link: "https://chat.whatsapp.com/KtAtGiRNqRP2SywYOTZiNM" },
-  { name: "SQUAD 3", code: "ZAIO-4937", link: "https://chat.whatsapp.com/LcHd9sSfdZCFsdvf22wzW4" },
-  { name: "SQUAD 4", code: "ZAIO-5841", link: "https://chat.whatsapp.com/CJfwVzMaRvHC614iQdKcHS" },
-  { name: "SQUAD 5", code: "ZAIO-6259", link: "https://chat.whatsapp.com/LqOKc23e3QMCZsqqQYZcJZ" },
-  { name: "SQUAD 6", code: "ZAIO-7362", link: "https://chat.whatsapp.com/F9d5186sB5uEkbXYvmtYNO" },
-  { name: "SQUAD 7", code: "ZAIO-8473", link: "https://chat.whatsapp.com/FnS5Kp8hBxyKFlyyzc6l7v" },
-  { name: "SQUAD 8", code: "ZAIO-9584", link: "https://chat.whatsapp.com/LjbEsB4KEoQLprlbsGumfc" },
-  { name: "SQUAD 9", code: "ZAIO-1648", link: "https://chat.whatsapp.com/Chv2VWZRbWc2s3Yon6pcwU" },
-  { name: "SQUAD 10", code: "ZAIO-2759", link: "https://chat.whatsapp.com/HnqWthDYe1uKhNMudqWoF6" }
-];
+// إنشاء 10 سكوادات للعرض
+const squadGrid = document.getElementById("squadGrid");
+const squadSelect = document.getElementById("squad");
+const rankingBody = document.getElementById("rankingBody");
 
-const container = document.getElementById("squadsContainer");
+for (let i = 1; i <= 10; i++) {
+  const number = String(i).padStart(2, "0");
 
-squads.forEach((squad, index) => {
-  const card = document.createElement("div");
+  const card = document.createElement("article");
   card.className = "squad-card";
-
   card.innerHTML = `
-    <h3>${squad.name}</h3>
-    <p>4 لاعبين • التسجيل مفتوح بلا كود</p>
-
-    <div class="squad-actions">
-      <button class="register-small" onclick="chooseSquad('${squad.name}')">
-        سجل بلا كود
-      </button>
-
-      <button class="group-small" onclick="showCodeArea(${index})">
-        دخول مجموعة WhatsApp بالكود
-      </button>
-    </div>
-
-    <div class="code-area" id="code-area-${index}">
-      <input type="text" id="code-input-${index}" placeholder="دخل كود المجموعة">
-      <button onclick="unlockSquad(${index})">دخول</button>
-    </div>
-
-    <div class="code-message" id="message-${index}"></div>
+    <div class="squad-icon">🛡️</div>
+    <h3>SQUAD ${number}</h3>
+    <p>4 لاعبين كحد أقصى</p>
+    <span class="squad-status">التسجيل متاح</span>
   `;
+  squadGrid.appendChild(card);
 
-  container.appendChild(card);
-});
+  const option = document.createElement("option");
+  option.value = `SQUAD ${number}`;
+  option.textContent = `SQUAD ${number}`;
+  squadSelect.appendChild(option);
 
-function chooseSquad(squadName) {
-  document.getElementById("squadSelect").value = squadName;
-  document.getElementById("register").scrollIntoView({ behavior: "smooth" });
+  const row = document.createElement("tr");
+  row.innerHTML = `
+    <td>${i}</td>
+    <td>SQUAD ${number}</td>
+    <td>0</td>
+  `;
+  rankingBody.appendChild(row);
 }
 
-function showCodeArea(index) {
-  const area = document.getElementById(`code-area-${index}`);
-  area.classList.toggle("show");
-  document.getElementById(`message-${index}`).textContent = "";
-}
-
-function unlockSquad(index) {
-  const input = document.getElementById(`code-input-${index}`);
-  const message = document.getElementById(`message-${index}`);
-  const enteredCode = input.value.trim().toUpperCase();
-  const squad = squads[index];
-
-  if (enteredCode === squad.code) {
-    message.style.color = "#66e6a5";
-    message.textContent = "الكود صحيح! جاري فتح المجموعة...";
-
-    window.open(squad.link, "_blank");
-  } else {
-    message.style.color = "#ff8585";
-    message.textContent = "الكود غير صحيح، حاول مرة أخرى.";
-  }
-}
-
+// إرسال معلومات التسجيل إلى واتساب
 document.getElementById("registrationForm").addEventListener("submit", function(event) {
   event.preventDefault();
 
-  const leader = document.getElementById("leader").value.trim();
-  const teamName = document.getElementById("teamName").value.trim();
-  const squad = document.getElementById("squadSelect").value;
-  const phone = document.getElementById("phone").value.trim();
-  const payment = document.getElementById("payment").value;
+  const getValue = (id) => document.getElementById(id).value.trim();
 
-  const players = [
-    [document.getElementById("player1").value.trim(), document.getElementById("id1").value.trim()],
-    [document.getElementById("player2").value.trim(), document.getElementById("id2").value.trim()],
-    [document.getElementById("player3").value.trim(), document.getElementById("id3").value.trim()],
-    [document.getElementById("player4").value.trim(), document.getElementById("id4").value.trim()]
-  ];
+  const data = {
+    leader: getValue("leader"),
+    team: getValue("teamName"),
+    player1: getValue("player1"),
+    id1: getValue("id1"),
+    player2: getValue("player2"),
+    id2: getValue("id2"),
+    player3: getValue("player3"),
+    id3: getValue("id3"),
+    player4: getValue("player4"),
+    id4: getValue("id4"),
+    squad: getValue("squad"),
+    payment: getValue("payment")
+  };
 
-  let message = `🏆 طلب تسجيل جديد - CUP ZAIO FREE FIRE\n\n`;
-  message += `👑 قائد الفريق: ${leader}\n`;
-  message += `🎮 اسم الفريق: ${teamName}\n`;
-  message += `📌 المجموعة: ${squad}\n`;
-  message += `📞 الهاتف: ${phone || "غير متوفر"}\n`;
-  message += `💳 طريقة الدفع: ${payment}\n\n`;
-  message += `👥 اللاعبين:\n`;
+  if (Object.values(data).some(value => !value)) {
+    alert("عافاك عمر جميع الخانات قبل إرسال التسجيل.");
+    return;
+  }
 
-  players.forEach((player, index) => {
-    message += `${index + 1}. ${player[0]} - ID: ${player[1]}\n`;
-  });
+  const message = `
+🏆 *طلب تسجيل جديد - CUP ZAIO FREE FIRE*
 
-  message += `\n💰 ثمن التسجيل: 60 DH للفريق`;
-  message += `\nأريد تأكيد التسجيل في البطولة.`;
+👑 قائد الفريق: ${data.leader}
+🔥 اسم الفريق: ${data.team}
+🛡️ السكواد المختار: ${data.squad}
+
+👤 اللاعب 1: ${data.player1}
+🆔 ID: ${data.id1}
+
+👤 اللاعب 2: ${data.player2}
+🆔 ID: ${data.id2}
+
+👤 اللاعب 3: ${data.player3}
+🆔 ID: ${data.id3}
+
+👤 اللاعب 4: ${data.player4}
+🆔 ID: ${data.id4}
+
+💳 طريقة الأداء: ${data.payment}
+💰 ثمن الفريق: 60 DH
+
+📌 المرجو تأكيد التسجيل من طرف المنظم.
+  `.trim();
 
   const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   window.open(whatsappURL, "_blank");
